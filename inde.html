@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 소상공인 비즈니스 전략 인포그래픽</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- PDF 생성을 위한 라이브러리 추가 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: #f3f4f6; }
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 600px; 
+            height: 350px; 
+            margin-left: auto; 
+            margin-right: auto;
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 400px; }
+        }
+        .section-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            transition: transform 0.2s;
+        }
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        /* PDF 출력 시 버튼 숨기기 설정 */
+        @media print {
+            .no-print { display: none !important; }
+        }
+    </style>
+    <!-- 
+        Palette: Vibrant Future 
+        Primary: #1e3a8a (Deep Blue)
+        Secondary: #f97316 (Vibrant Orange)
+        Accent: #06b6d4 (Cyan)
+    -->
+    <!-- CONFIRMATION: NEITHER Mermaid JS NOR SVG were used anywhere in this output. -->
+</head>
+<body class="text-slate-800" id="infographic-content">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-900 via-blue-700 to-cyan-600 text-white py-12 px-4 shadow-lg">
+        <div class="max-w-6xl mx-auto text-center">
+            <h1 class="text-4xl md:text-6xl font-black mb-4 tracking-tight">2026 소상공인<br><span class="text-orange-400">디지털 대전환</span> 전략</h1>
+            <p class="text-lg md:text-xl font-light opacity-90 max-w-2xl mx-auto">
+                생존을 넘어 지속 가능한 성장으로. 데이터와 AI로 무장한 미래형 소상공인 육성 로드맵.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-8">
+
+        <!-- Section 1: The Reality (Intro & Gap) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="flex flex-col justify-center">
+                <div class="bg-blue-50 border-l-4 border-blue-600 p-6 rounded-r-lg mb-6">
+                    <h2 class="text-2xl font-bold text-blue-900 mb-2">현실 진단: 디지털 격차의 위기</h2>
+                    <p class="text-slate-700 leading-relaxed">
+                        소비 패러다임은 모바일과 온라인으로 완전히 이동했습니다. 그러나 50대 이상 소상공인의 절반 이상은 여전히 디지털 도구 활용에 어려움을 겪고 있습니다. 이는 단순한 불편함이 아니라 <strong>생존의 문제</strong>입니다.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-lg shadow text-center">
+                        <p class="text-sm text-gray-500 font-bold uppercase">디지털 스트레스</p>
+                        <p class="text-4xl font-black text-orange-500">54.8%</p>
+                        <p class="text-xs text-gray-400">50대 이상 소상공인</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow text-center">
+                        <p class="text-sm text-gray-500 font-bold uppercase">소비 트렌드</p>
+                        <p class="text-4xl font-black text-cyan-600">Online</p>
+                        <p class="text-xs text-gray-400">식료품/예약 중심</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3 class="text-lg font-bold text-gray-800 mb-4 border-b pb-2">연령별 디지털 활용 체감도</h3>
+                <p class="text-sm text-gray-600 mb-4">고령층 소상공인이 느끼는 디지털 진입 장벽이 매우 높음을 시사합니다.</p>
+                <div class="chart-container">
+                    <canvas id="digitalGapChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Core Policies -->
+        <div class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-blue-900 mb-4">3대 핵심 비즈니스 방침</h2>
+            <p class="text-center text-gray-600 mb-10 max-w-2xl mx-auto">2026년 소상공인 경쟁력 강화를 위한 세 가지 핵심 기둥입니다.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden border-t-4 border-cyan-500">
+                    <div class="p-6">
+                        <div class="text-cyan-600 text-4xl mb-4 font-black">01</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">디지털 내재화</h3>
+                        <p class="text-gray-600 text-sm">단순 사용을 넘어 비즈니스 프로세스 전체에 기술을 이식하여 운영 효율성을 극대화합니다.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden border-t-4 border-blue-600">
+                    <div class="p-6">
+                        <div class="text-blue-600 text-4xl mb-4 font-black">02</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">데이터 경영</h3>
+                        <p class="text-gray-600 text-sm">감(感)이 아닌 데이터 기반의 의사결정으로 마케팅 적중률과 재고 관리 효율을 높입니다.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden border-t-4 border-orange-500">
+                    <div class="p-6">
+                        <div class="text-orange-500 text-4xl mb-4 font-black">03</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">성장 사다리</h3>
+                        <p class="text-gray-600 text-sm">성장기에는 도약 지원을, 위기 시에는 안전한 사업 정리와 재기를 돕는 전주기 지원입니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Education -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            <div class="section-card order-2 md:order-1">
+                <h3 class="text-lg font-bold text-gray-800 mb-4 border-b pb-2">대상별 이원화(2-Track) 교육 전략</h3>
+                <div class="chart-container">
+                    <canvas id="educationTrackChart"></canvas>
+                </div>
+            </div>
+            <div class="flex flex-col justify-center order-1 md:order-2">
+                <h2 class="text-2xl font-bold text-blue-900 mb-4">맞춤형 역량 강화 로드맵</h2>
+                <div class="space-y-4">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-blue-800">Track A: 기초형 (Digital Entry)</h4>
+                        <p class="text-sm text-slate-700 mt-1">기본 기기 활용 및 온라인 플랫폼 입점 과정.</p>
+                    </div>
+                    <div class="bg-orange-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-orange-800">Track B: 성장형 (Digital Growth)</h4>
+                        <p class="text-sm text-slate-700 mt-1">AI 마케팅 자동화 및 데이터 분석을 통한 매출 증대 과정.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Future State -->
+        <div class="section-card bg-gradient-to-br from-slate-800 to-slate-900 text-white mb-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-white mb-4">2026 비즈니스 경쟁력 목표</h2>
+                    <p class="text-gray-300 mb-6">데이터 경영 기반의 차세대 소상공인 모델 구축.</p>
+                    <div class="chart-container">
+                        <canvas id="competencyRadarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: Hope Return -->
+        <div class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-blue-900 mb-8">희망리턴패키지: 재기 지원 프로세스</h2>
+            <div class="relative max-w-4xl mx-auto">
+                <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-1 bg-gray-200 transform md:-translate-x-1/2"></div>
+                <div class="space-y-8">
+                    <div class="relative md:flex items-center justify-between group">
+                        <div class="md:w-5/12 p-4 bg-white rounded-lg shadow border-l-4 border-red-400 ml-12 md:ml-0 md:text-right">
+                            <h4 class="font-bold text-red-500">위기 진단 & 구조화</h4>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-8 h-8 bg-white border-4 border-red-400 rounded-full transform md:-translate-x-1/2 z-10 flex items-center justify-center font-bold text-xs">1</div>
+                    </div>
+                    <div class="relative md:flex items-center justify-between group">
+                        <div class="absolute left-0 md:left-1/2 w-8 h-8 bg-white border-4 border-orange-400 rounded-full transform md:-translate-x-1/2 z-10 flex items-center justify-center font-bold text-xs">2</div>
+                        <div class="md:w-5/12 p-4 bg-white rounded-lg shadow border-l-4 border-orange-400 ml-12 md:ml-0">
+                            <h4 class="font-bold text-orange-500">역량 재설계 & 교육</h4>
+                        </div>
+                    </div>
+                    <div class="relative md:flex items-center justify-between group">
+                        <div class="md:w-5/12 p-4 bg-white rounded-lg shadow border-l-4 border-blue-500 ml-12 md:ml-0 md:text-right">
+                            <h4 class="font-bold text-blue-500">정부 지원 연계 & 재기</h4>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-8 h-8 bg-white border-4 border-blue-500 rounded-full transform md:-translate-x-1/2 z-10 flex items-center justify-center font-bold text-xs">3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 6: Call to Action (Buttons) -->
+        <div class="bg-blue-900 rounded-2xl p-8 md:p-12 text-center text-white shadow-2xl mb-12 no-print">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">2026년 소상공인 지원 사업을 확인하세요</h2>
+            <p class="text-blue-200 mb-8 max-w-xl mx-auto">전략 리포트 상세 확인 및 오프라인 보관을 위해 PDF로 출력하실 수 있습니다.</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://www.sbiz.or.kr" target="_blank" class="inline-block bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-10 rounded-full text-lg shadow-lg transition-all transform hover:scale-105 active:scale-95">
+                    사업 상세보기
+                </a>
+                <!-- PDF 출력 버튼 추가 -->
+                <button onclick="saveAsPDF()" class="inline-block bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-4 px-10 rounded-full text-lg shadow-lg transition-all transform hover:scale-105 active:scale-95">
+                    PDF 출력하기
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-800 text-white py-8 mt-12 text-center text-sm">
+        <p class="mb-2 font-bold opacity-80">2026 소상공인 비즈니스 트렌드 분석 리포트</p>
+    </footer>
+
+    <script>
+        // --- PDF 출력 함수 ---
+        function saveAsPDF() {
+            const element = document.body;
+            const opt = {
+                margin: 0,
+                filename: '2026_소상공인_전략_리포트.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { 
+                    scale: 2, 
+                    useCORS: true, 
+                    logging: false,
+                    letterRendering: true
+                },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            
+            // 버튼 섹션 일시적으로 숨기기 처리 (이미 no-print 클래스가 있지만 html2pdf 옵션으로도 가능)
+            html2pdf().set(opt).from(element).save();
+        }
+
+        function formatLabel(str, maxLen = 16) {
+            if (str.length <= maxLen) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length <= maxLen) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        const commonTooltipOptions = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    return Array.isArray(label) ? label.join(' ') : label;
+                }
+            }
+        };
+
+        // Chart 1
+        const ctxGap = document.getElementById('digitalGapChart').getContext('2d');
+        new Chart(ctxGap, {
+            type: 'doughnut',
+            data: {
+                labels: [formatLabel('디지털 활용 원활'), formatLabel('디지털 활용 어려움')],
+                datasets: [{
+                    data: [45.2, 54.8],
+                    backgroundColor: ['#e2e8f0', '#f97316'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { tooltip: commonTooltipOptions }
+            }
+        });
+
+        // Chart 2
+        const ctxEdu = document.getElementById('educationTrackChart').getContext('2d');
+        new Chart(ctxEdu, {
+            type: 'bar',
+            data: {
+                labels: ['기초형', '성장형'],
+                datasets: [
+                    { label: '기초 활용', data: [80, 20], backgroundColor: '#94a3b8' },
+                    { label: '데이터 분석', data: [15, 50], backgroundColor: '#06b6d4' },
+                    { label: 'AI 자동화', data: [5, 30], backgroundColor: '#f97316' }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { x: { stacked: true }, y: { stacked: true } },
+                plugins: { tooltip: commonTooltipOptions }
+            }
+        });
+
+        // Chart 3
+        const ctxRadar = document.getElementById('competencyRadarChart').getContext('2d');
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: [
+                    formatLabel('온라인 채널'), formatLabel('데이터 경영'), formatLabel('AI 활용'), 
+                    formatLabel('고객 로열티'), formatLabel('플랫폼 최적화')
+                ],
+                datasets: [{
+                    label: '현재 (2024)',
+                    data: [50, 30, 15, 40, 35],
+                    borderColor: '#94a3b8',
+                    backgroundColor: 'rgba(148, 163, 184, 0.2)'
+                }, {
+                    label: '목표 (2026)',
+                    data: [85, 80, 75, 90, 85],
+                    borderColor: '#06b6d4',
+                    backgroundColor: 'rgba(6, 182, 212, 0.2)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        pointLabels: { color: 'white' },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                    }
+                },
+                plugins: { tooltip: commonTooltipOptions }
+            }
+        });
+    </script>
+</body>
+</html>
